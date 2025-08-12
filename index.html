@@ -1,0 +1,199 @@
+
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AC</title>
+    <style>
+        body {
+            background-color: #f8e6ff; /* Fundo suave com tom lilás claro */
+            font-family: 'Arial', sans-serif;
+            color: #4a2d5e; /* Cor de texto roxa */
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        h1 {
+            color: #f0a9e2; /* Cor de título fofa */
+            font-size: 2.5em;
+            margin-top: 20px;
+        }
+
+        #story-text {
+            font-size: 1.2em;
+            margin: 30px auto;
+            width: 80%;
+            max-width: 800px;
+        }
+
+        #choices button {
+            background-color: #ff66b2;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        #choices button:hover {
+            background-color: #e64e8e;
+        }
+
+        /* Estilo para os corações animados */
+        @keyframes heartAnimation {
+            0% { transform: scale(0); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 40px;
+            color: #ff66b2;
+            animation: heartAnimation 2s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .heart:nth-child(1) {
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .heart:nth-child(2) {
+            left: 40%;
+            animation-delay: 0.5s;
+        }
+
+        .heart:nth-child(3) {
+            left: 60%;
+            animation-delay: 1s;
+        }
+
+        .heart:nth-child(4) {
+            left: 80%;
+            animation-delay: 1.5s;
+        }
+
+        /* Posição para os corações subindo */
+        @keyframes moveUp {
+            0% { bottom: 0; opacity: 1; }
+            100% { bottom: 100%; opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>História Interativa: A Jornada do Amor</h1>
+    
+    <p id="story-text"></p>
+    <div id="choices"></div>
+
+    <!-- Corações subindo -->
+    <div class="heart">❤️</div>
+    <div class="heart">💖</div>
+    <div class="heart">💘</div>
+    <div class="heart">💕</div>
+
+    <script>
+        let storyText = document.getElementById("story-text");
+        let choices = document.getElementById("choices");
+
+        let playerName1, playerName2;
+            playerName1 = prompt("Qual é o nome da primeira personagem?");
+            playerName2 = prompt("Qual é o nome da segunda personagem?");
+            playerName1 = playerName1 || "Ana Clara";
+            playerName2 = playerName2 || "Clara";
+        // Função para perguntar os nomes das personagens
+        function askNames() {
+
+            startStory();
+        }
+
+        // Definição dos capítulos
+        const chapters = {
+            "capitulo_1": {
+                "texto": `Capítulo 1: O Encontro Inesperado. ${playerName1} e ${playerName2} se encontram em uma festa. Um olhar, um sorriso, e algo se acende. O que fazer?`,
+                "escolhas": [
+                    { "opcao": `Falar com ${playerName2} sobre seus sentimentos`, "proximo": "capitulo_2" },
+                    { "opcao": `Esperar ${playerName2} tomar a iniciativa`, "proximo": "capitulo_3" }
+                ]
+            },
+            "capitulo_2": {
+                "texto": `${playerName1} decide se abrir com ${playerName2}. Ela sorri, mas a diferença de idade a faz hesitar. ${playerName2} responde: 'Eu também sinto algo, mas é complicado.'`,
+                "escolhas": [
+                    { "opcao": `Dizer que a idade não importa`, "proximo": "capitulo_4" },
+                    { "opcao": `Esperar mais um pouco antes de se declarar`, "proximo": "capitulo_5" }
+                ]
+            },
+            "capitulo_3": {
+                "texto": `${playerName2}, finalmente, toma a iniciativa e convida ${playerName1} para um café. O encontro é agradável, mas a tensão continua no ar.`,
+                "escolhas": [
+                    { "opcao": `Falar que também sente algo`, "proximo": "capitulo_6" },
+                    { "opcao": `Propor dar mais tempo para ver onde a relação vai`, "proximo": "capitulo_7" }
+                ]
+            },
+            "capitulo_4": {
+                "texto": `${playerName1} e ${playerName2} se encontram em um parque tranquilo. Elas sabem que algo importante está prestes a acontecer.`,
+                "escolhas": [
+                    { "opcao": `Perguntar a ${playerName2} o que está acontecendo.`, "proximo": "capitulo_5" },
+                    { "opcao": "Esperar ${playerName2} se abrir primeiro.", "proximo": "capitulo_6" }
+                ]
+            },
+            "capitulo_5": {
+                "texto": `${playerName2} revela suas inseguranças sobre o relacionamento. Ela tem medo do que os outros vão pensar sobre a diferença de idade.`,
+                "escolhas": [
+                    { "opcao": `Dizer que a diferença de idade não importa`, "proximo": "capitulo_14" },
+                    { "opcao": `Falar sobre suas próprias inseguranças`, "proximo": "capitulo_15" }
+                ]
+            },
+            "capitulo_6": {
+                "texto": `${playerName1} sente o coração bater mais rápido. Ela decide se abrir sobre seus medos e sentimentos. Afinal, elas têm algo forte.`,
+                "escolhas": [
+                    { "opcao": `Beijar ${playerName2} para mostrar que também sente o mesmo`, "proximo": "capitulo_7" },
+                    { "opcao": `Continuar conversando, tentando entender mais sobre os sentimentos de ${playerName2}`, "proximo": "capitulo_8" }
+                ]
+            },
+            // Mais capítulos podem ser adicionados...
+        };
+
+        // Função para começar a história
+        function startStory() {
+            showChapter("capitulo_1");
+        }
+
+        // Função para exibir os capítulos
+        function showChapter(chapterKey) {
+            const chapter = chapters[chapterKey];
+            let chapterText = chapter.texto;
+            
+            // Substituir os nomes dinâmicos
+            chapterText = chapterText.replace(/\${playerName1}/g, playerName1);
+            chapterText = chapterText.replace(/\${playerName2}/g, playerName2);
+            
+            storyText.innerHTML = chapterText;
+            let choicesHtml = "";
+            chapter.escolhas.forEach((choice) => {
+                choicesHtml += `<button onclick="chooseOption('${choice.proximo}')">${choice.opcao}</button><br>`;
+            });
+            choices.innerHTML = choicesHtml;
+        }
+
+        // Função para escolher a próxima opção
+        function chooseOption(nextChapter) {
+            showChapter(nextChapter);
+        }
+
+        // Iniciar o jogo pedindo os nomes
+        askNames();
+    </script>
+
+</body>
+</html>
+
+
